@@ -4,11 +4,12 @@ from app.model import Matkul
 
 with Session(engine) as db:
     matkul_baru = Matkul(
-        kode="IF25-88888",
-        nama="Tes Tanpa Commit",
+        kode="IF25-99999",
+        nama="Tes Persistensi",
         sks=3
     )
 
     db.add(matkul_baru)
+    db.commit()
 
-    print("Objek berhasil ditambahkan ke session.")
+    print("Mata kuliah berhasil ditambahkan.")
