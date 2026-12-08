@@ -22,11 +22,11 @@ try:
     # POIN 3: Tambahkan satu mata kuliah & jalankan dua kali
     matkul_baru = Matkul(
         kode="IF25-22042",
-        nama="Kecerdaasan Buatan",
+        nama="Pemrograman Web Lanjut",
         sks=3
     )
     db.add(matkul_baru)
-    db.commit()#
+    db.commit()
     print("\nBerhasil menambahkan mata kuliah baru ke database!")
 
 except IntegrityError as e:
