@@ -18,3 +18,5 @@ build/
 .env.local
 .DS_Store
 Thumbs.db
+__pycache__/
+.venv/
