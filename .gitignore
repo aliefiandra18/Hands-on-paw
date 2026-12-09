@@ -20,3 +20,4 @@ build/
 Thumbs.db
 __pycache__/
 .venv/
+.requirements.txt
