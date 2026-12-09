@@ -67,7 +67,7 @@ export default function Ringkas() {
     <main style={{ maxWidth: 640, margin: "2rem auto", fontFamily: "sans-serif" }}>
       <h1>Ringkas pengumuman</h1>
 
-      <textarea
+      <a href="/">Jurnal latihan</a><p>50–4600 karakter</p><textarea disabled={memuat} maxLength={4600}
         value={teks}
         onChange={(e) => setTeks(e.target.value)}
         rows={8}
@@ -79,15 +79,15 @@ export default function Ringkas() {
         <button onClick={kirim} disabled={memuat || !teksCukup}>
           Ringkas
         </button>
-        {memuat && <button onClick={batalkan}>Batalkan</button>}
+        {memuat && <button onClick={batalkan}>Batal</button>}
       </div>
 
-      {memuat && <p>Memproses, perkiraan 5 sampai 10 detik.</p>}
+      {memuat && <p>Sedang meringkas…</p>}
       {galat && <p style={{ color: "crimson" }}>{galat}</p>}
 
       {hasil && (
         <section style={{ marginTop: 16 }}>
-          <strong>Dibuat AI</strong>
+          <strong>Ringkasan AI · periksa sebelum digunakan (mode tiruan menghasilkan contoh)</strong>
           <ul>
             {hasil.poin.map((p, i) => (
               <li key={i}>
@@ -99,7 +99,7 @@ export default function Ringkas() {
               </li>
             ))}
           </ul>
-          <p>Kategori: {hasil.kategori}</p>
+          <select value={hasil.kategori} onChange={e=>setHasil({...hasil,kategori:e.target.value})}>{["akademik","kemahasiswaan","fasilitas","lainnya"].map(k=><option key={k}>{k}</option>)}</select>
         </section>
       )}
     </main>
